@@ -3,659 +3,642 @@
 <html lang="no">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VideoScroll</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial;padding-bottom:85px}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-header{height:65px;background:#111;display:flex;align-items:center;padding:0 15px;gap:15px;position:sticky;top:0;z-index:5;border-bottom:1px solid #292929}
-.logo{font-size:23px;font-weight:bold;white-space:nowrap}
-.logo span{color:#079cff}
-.playlogo{display:inline-block;width:22px;height:25px;background:linear-gradient(135deg,#00dfff,#0754ff);clip-path:polygon(0 0,100% 50%,0 100%);vertical-align:middle;margin-right:5px}
-.search{flex:1;min-width:50px;background:#222;border:1px solid #383838;border-radius:25px;padding:12px;color:white}
-.side{position:fixed;top:65px;bottom:80px;width:195px;background:#090909;padding:15px 9px;border-right:1px solid #252525;overflow:auto}
-.side button{display:block;width:100%;text-align:left;background:none;color:white;border:0;padding:15px;border-radius:10px;margin-bottom:5px}
-.side button:hover{background:#242424}
-main{margin-left:195px;padding:23px;max-width:1500px}
-.page{display:none}.page.active{display:block}
-.bottom{position:fixed;bottom:0;left:0;right:0;height:75px;background:#080808f5;border-top:1px solid #292929;display:flex;align-items:center;justify-content:space-around;z-index:8}
-.bottom button{background:none;border:0;color:white;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
-.bottom .plus{background:#292929;border-radius:50%;width:53px;height:53px;justify-content:center;font-size:30px}
-.btn{background:#292929;color:white;border:0;padding:11px 16px;border-radius:22px}
-.blue{background:#0875ed;color:white}
-.white{background:white;color:black}
-.muted{color:#999;font-size:13px}
-.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
-.video-card{cursor:pointer;min-width:0}
-.thumb{width:100%;aspect-ratio:16/9;background:#222;object-fit:cover;border-radius:12px}
-.video-card h3{font-size:15px;margin:8px 0}
-.video-card p{font-size:12px;color:#999;margin:4px 0}
-.categories{display:flex;gap:8px;overflow:auto;margin:20px 0}
-.categories button{white-space:nowrap;background:#222;color:white;border:0;border-radius:20px;padding:10px 16px}
-.categories button.active{background:white;color:black}
-.bottom-space{height:25px}
-.banner{width:100%;height:170px;object-fit:cover;background:linear-gradient(120deg,#06245d,#087dce,#07152c);border-radius:12px}
-.avatar{height:72px;width:72px;object-fit:cover;border-radius:50%;background:#075fd1;border:2px solid #222}
-.profile-row{display:flex;align-items:center;gap:14px;margin:15px 0}
-.channel-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:15px 0}
-.channel-card{background:#191919;border:1px solid #303030;border-radius:13px;padding:14px;display:flex;align-items:center;gap:12px}
-.channel-card .avatar{width:48px;height:48px}
-.channel-card button{margin-left:auto}
-.player{width:100%;max-height:65vh;background:black;border-radius:12px}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
-.comment{padding:12px;background:#191919;border-radius:9px;margin:9px 0}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:center;justify-content:center;padding:14px}
-.dialog{background:#181818;border:1px solid #383838;border-radius:16px;padding:22px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
-.dialog input,.dialog textarea,.dialog select{width:100%;padding:12px;margin:8px 0;background:#262626;color:white;border:1px solid #444;border-radius:9px}
-.dialog textarea{min-height:80px}
-.close{float:right;background:#333;color:white;border:0;border-radius:7px;padding:8px}
-.choice{width:100%;background:#282828;color:white;border:0;border-radius:11px;padding:17px;text-align:left;margin:6px 0}
-.notice{font-size:12px;color:#999;line-height:1.5}
-.preview{max-width:100%;max-height:130px;border-radius:10px}
-.stats{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}
-.stat{background:#191919;border:1px solid #333;padding:12px;border-radius:10px}
-.stat b{display:block;font-size:20px}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{height:62px;background:#181818;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:5;border-bottom:1px solid #292929}
+.logo{font-size:25px;font-weight:bold;letter-spacing:-1px}
+.logo span{color:#238bff}
+button{border:0;border-radius:8px;padding:11px 15px;background:#2587f7;color:white;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(1.15)}
+button.secondary{background:#303030;color:white}
+button.danger{background:#a52d2d}
+input,textarea{width:100%;background:#242424;border:1px solid #444;color:white;padding:12px;border-radius:8px;margin:6px 0 13px;font:inherit}
+textarea{min-height:85px;resize:vertical}
+label{font-size:14px;color:#ccc}
+.layout{display:flex;min-height:calc(100vh - 62px)}
+aside{width:205px;background:#171717;padding:16px 10px;flex-shrink:0}
+.navbtn{display:block;width:100%;text-align:left;background:transparent;color:white;margin:4px 0;padding:13px}
+.navbtn.active,.navbtn:hover{background:#303030}
+main{flex:1;padding:22px;min-width:0}
+h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:#1c1c1c;border-radius:12px;overflow:hidden;border:1px solid #303030}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#292929;display:block}
+.cardbody{padding:13px}
+.cardbody h3{margin:4px 0 8px;font-size:17px}
+.muted{color:#aaa;font-size:13px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hidden{display:none!important}
+.panel{max-width:650px;background:#1c1c1c;padding:20px;border-radius:12px;margin-bottom:20px}
+.profilebanner{height:145px;background:#303030;border-radius:12px;object-fit:cover;width:100%}
+.avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#333;border:3px solid #181818}
+.channelhead{display:flex;gap:15px;align-items:center;margin:15px 0}
+.smallbtn{padding:8px 11px;font-size:13px}
+.bottomnav{display:none}
+.videoarea{width:100%;max-width:900px;background:#000;border-radius:12px;overflow:hidden}
+.videoarea video{width:100%;max-height:65vh;display:block}
+.chatbox{height:230px;overflow:auto;background:#111;border:1px solid #333;border-radius:8px;padding:10px;margin:12px 0}
+.chatmsg{padding:6px 0;border-bottom:1px solid #292929;font-size:14px}
+.streamcover{width:100%;max-height:240px;object-fit:cover;border-radius:10px}
+hr{border:0;border-top:1px solid #333;margin:18px 0}
+.empty{padding:35px;text-align:center;color:#aaa;background:#1b1b1b;border-radius:10px}
 @media(max-width:700px){
- .side{display:none}main{margin-left:0;padding:14px}
- header{padding:0 9px;gap:8px}.logo{font-size:18px}
- .videos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .bottom{justify-content:space-around}
- .banner{height:110px}
+ aside{display:none}
+ main{padding:14px 12px 85px}
+ .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#181818;border-top:1px solid #333;justify-content:space-around;padding:8px 2px;z-index:10}
+ .bottomnav button{background:transparent;padding:9px 5px;font-size:12px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .cardbody{padding:9px}
+ .cardbody h3{font-size:14px}
+ header{padding:0 12px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo"><i class="playlogo"></i>Video<span>Scroll</span></div>
- <input class="search" id="search" placeholder="Søk på VideoScroll..." oninput="renderVideos()">
- <button class="btn" onclick="openModal('loginModal')">Logg inn</button>
+  <div class="logo">Video<span>Scroll</span></div>
+  <div class="row">
+    <span id="currentUser" class="muted"></span>
+    <button class="secondary smallbtn" onclick="changeUser()">Bytt bruker</button>
+  </div>
 </header>
 
-<nav class="side">
- <button onclick="page('home')">🏠 Hjem</button>
- <button onclick="page('shorts')">ϟ Shorts</button>
- <button onclick="page('subscriptions')">📺 Abonnement</button>
- <hr>
- <button onclick="page('channel')">👤 Mine kanaler</button>
- <button onclick="page('explore')">◎ Utforsk kanaler</button>
- <button onclick="page('liked')">👍 Likte videoer</button>
-</nav>
+<div class="layout">
+<aside>
+  <button class="navbtn active" onclick="showPage('home',this)">Hjem</button>
+  <button class="navbtn" onclick="showPage('shorts',this)">Shorts</button>
+  <button class="navbtn" onclick="showPage('subscriptions',this)">Abonnementer</button>
+  <button class="navbtn" onclick="showPage('profile',this)">Profil</button>
+  <hr>
+  <button class="navbtn" onclick="openCreate()">Opprett</button>
+</aside>
 
 <main>
-
-<section id="home" class="page active">
- <div class="categories">
-  <button onclick="setCategory('Alle',this)" class="active">Alle</button>
-  <button onclick="setCategory('Gaming',this)">Gaming</button>
-  <button onclick="setCategory('Musikk',this)">Musikk</button>
-  <button onclick="setCategory('Sport',this)">Sport</button>
-  <button onclick="setCategory('Underholdning',this)">Underholdning</button>
-  <button onclick="setCategory('Natur',this)">Natur</button>
- </div>
- <h2>Anbefalte videoer</h2>
- <div class="videos" id="videos"></div>
+<section id="home">
+  <h2>Hjem</h2>
+  <div id="homeVideos" class="grid"></div>
 </section>
 
-<section id="shorts" class="page">
- <h2>Shorts</h2>
- <p class="muted">Korte videoer kommer her.</p>
+<section id="shorts" class="hidden">
+  <h2>Shorts</h2>
+  <div id="shortVideos" class="grid"></div>
 </section>
 
-<section id="subscriptions" class="page">
- <h2>Abonnement</h2>
- <h3>Kanalene du abonnerer på</h3>
- <div id="subChannels" class="channel-list"></div>
- <h3>Videoer</h3>
- <div id="subVideos" class="videos"></div>
+<section id="subscriptions" class="hidden">
+  <h2>Abonnementer</h2>
+  <div id="subscriptionVideos" class="grid"></div>
 </section>
 
-<section id="channel" class="page">
- <h2>Mine kanaler</h2>
- <p class="muted">Alle kanalene dine ligger her.</p>
- <div id="myChannelList" class="channel-list"></div>
- <div id="activeChannel"></div>
-</section>
-
-<section id="explore" class="page">
- <h2>Utforsk kanaler</h2>
- <div id="allChannels" class="channel-list"></div>
-</section>
-
-<section id="liked" class="page">
- <h2>Likte videoer</h2>
- <div id="likedVideos" class="videos"></div>
-</section>
-
-<section id="watch" class="page">
- <button class="btn" onclick="page('home')">← Tilbake</button>
- <h2 id="watchTitle"></h2>
- <video id="player" class="player" controls playsinline></video>
- <div class="profile-row">
-  <img id="watchAvatar" class="avatar">
-  <div style="flex:1">
-   <b id="watchChannel"></b>
-   <p class="muted" id="watchStats"></p>
+<section id="profile" class="hidden">
+  <h2>Profil og kanaler</h2>
+  <div class="panel">
+    <p id="profileName"></p>
+    <button onclick="createChannel()">Lag en kanal</button>
   </div>
-  <button id="watchSubscribe" class="btn white" onclick="subscribeCurrent()">Abonner</button>
- </div>
- <p id="watchDescription" class="muted"></p>
- <div class="actions">
-  <button class="btn" onclick="likeCurrent()">👍 <span id="likeCount">0</span></button>
-  <button class="btn" onclick="saveCurrent()">◷ Se senere</button>
-  <button class="btn" onclick="shareCurrent()">↗ Del</button>
- </div>
- <hr style="border-color:#333">
- <h3>Kommentarer</h3>
- <input id="commentInput" placeholder="Skriv en kommentar...">
- <button class="btn blue" onclick="commentCurrent()">Kommenter</button>
- <div id="commentList"></div>
+  <div id="myChannels"></div>
+</section>
+
+<section id="channelPage" class="hidden">
+  <button class="secondary smallbtn" onclick="showPage('home')">Tilbake</button>
+  <div id="channelDetails"></div>
+  <h2>Videoer</h2>
+  <div id="channelVideos" class="grid"></div>
+</section>
+
+<section id="create" class="hidden">
+  <h2>Opprett</h2>
+  <div class="panel">
+    <button onclick="showPage('upload')">Last opp video</button>
+    <button onclick="showPage('streamSetup')">Start stream</button>
+  </div>
+</section>
+
+<section id="upload" class="hidden">
+  <h2>Last opp video</h2>
+  <div class="panel">
+    <label>Velg kanal</label>
+    <select id="uploadChannel"></select>
+    <label>Videotittel</label>
+    <input id="videoTitle" placeholder="Skriv videotittel">
+    <label>Beskrivelse</label>
+    <textarea id="videoDescription" placeholder="Beskriv videoen"></textarea>
+    <label>Velg videofil</label>
+    <input id="videoFile" type="file" accept="video/*">
+    <label>Velg forsidebilde (valgfritt)</label>
+    <input id="videoCover" type="file" accept="image/*">
+    <button onclick="uploadVideo()">Publiser video</button>
+  </div>
+</section>
+
+<section id="watch" class="hidden">
+  <button class="secondary smallbtn" onclick="showPage('home')">Tilbake</button>
+  <div id="watchContent"></div>
+</section>
+
+<section id="streamSetup" class="hidden">
+  <h2>Klargjør stream</h2>
+  <div class="panel">
+    <label>Velg kanal</label>
+    <select id="streamChannel"></select>
+    <label>Streamtittel</label>
+    <input id="streamTitle" placeholder="Skriv tittel på streamen">
+    <label>Beskrivelse</label>
+    <textarea id="streamDescription" placeholder="Hva handler streamen om?"></textarea>
+    <label>Forsidebilde</label>
+    <input id="streamCover" type="file" accept="image/*">
+    <button onclick="prepareStream()">Klargjør Stream</button>
+  </div>
+</section>
+
+<section id="live" class="hidden">
+  <button class="secondary smallbtn" onclick="showPage('home')">Tilbake</button>
+  <h2 id="liveTitle"></h2>
+  <p id="liveDescription" class="muted"></p>
+  <img id="liveCover" class="streamcover hidden">
+  <div class="panel">
+    <h3>Kameraforhåndsvisning</h3>
+    <div class="videoarea">
+      <video id="cameraPreview" autoplay muted playsinline></video>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button onclick="startCamera()">Start kamera</button>
+      <button class="secondary" onclick="stopCamera()">Stopp kamera</button>
+    </div>
+    <p class="muted">Dette er en lokal forhåndsvisning. Den sender ikke video til andre brukere.</p>
+  </div>
+  <div class="panel">
+    <h3>Stream-chat</h3>
+    <div id="liveChat" class="chatbox"></div>
+    <div class="row">
+      <input id="chatInput" placeholder="Skriv en melding" style="flex:1;margin:0">
+      <button onclick="sendLiveMessage()">Send</button>
+    </div>
+    <p class="muted">Chatten i denne prototypen vises bare i denne nettleseren.</p>
+  </div>
+  <button class="danger" onclick="stopStream()">Avslutt stream</button>
 </section>
 
 </main>
-
-<nav class="bottom">
- <button onclick="page('home')"><span>⌂</span>Hjem</button>
- <button onclick="page('shorts')"><span>ϟ</span>Shorts</button>
- <button class="plus" onclick="openModal('createModal')">＋</button>
- <button onclick="page('subscriptions')"><span>▣</span>Abonnement</button>
- <button onclick="page('channel')"><span>♙</span>Profil</button>
-</nav>
-
-<!-- OPPRETT-MENY -->
-<div class="modal" id="createModal">
- <div class="dialog">
-  <button class="close" onclick="closeModal('createModal')">✕</button>
-  <h2>Opprett</h2>
-  <button class="choice" onclick="openUpload()">🎬 Last opp video<br><small>Opptil 5 timer</small></button>
-  <button class="choice" onclick="openStream()">🔴 Start livestream<br><small>Opptil 24 timer</small></button>
-  <button class="choice" onclick="openNewChannel()">＋ Lag en kanal</button>
- </div>
 </div>
 
-<!-- NY KANAL -->
-<div class="modal" id="newChannelModal">
- <div class="dialog">
-  <button class="close" onclick="closeModal('newChannelModal')">✕</button>
-  <h2>Lag en kanal til</h2>
-  <p class="muted">Du kan ha flere kanaler på samme konto.</p>
-  <input id="newChannelName" placeholder="Navn på kanalen">
-  <textarea id="newChannelDescription" placeholder="Kanalbeskrivelse"></textarea>
-  <label>Profilbilde</label>
-  <input id="newChannelAvatar" type="file" accept="image/*">
-  <label>Kanalbanner</label>
-  <input id="newChannelBanner" type="file" accept="image/*">
-  <button class="btn blue" onclick="createChannel()">Opprett kanal</button>
- </div>
-</div>
-
-<!-- REDIGER KANAL -->
-<div class="modal" id="editModal">
- <div class="dialog">
-  <button class="close" onclick="closeModal('editModal')">✕</button>
-  <h2>Tilpass kanal</h2>
-  <input id="editName" placeholder="Kanalnavn">
-  <textarea id="editDescription" placeholder="Beskrivelse"></textarea>
-  <label>Profilbilde</label>
-  <input id="editAvatar" type="file" accept="image/*">
-  <label>Banner</label>
-  <input id="editBanner" type="file" accept="image/*">
-  <button class="btn blue" onclick="saveEdit()">Lagre</button>
- </div>
-</div>
-
-<!-- LAST OPP VIDEO -->
-<div class="modal" id="uploadModal">
- <div class="dialog">
-  <button class="close" onclick="closeModal('uploadModal')">✕</button>
-  <h2>Last opp video</h2>
-  <input id="videoTitle" placeholder="Videotittel">
-  <textarea id="videoDescription" placeholder="Beskrivelse"></textarea>
-  <input id="videoFile" type="file" accept="video/*">
-  <label>Forsidebilde</label>
-  <input id="videoCover" type="file" accept="image/*">
-  <select id="videoCategory">
-   <option>Gaming</option><option>Musikk</option><option>Sport</option>
-   <option>Underholdning</option><option>Natur</option><option>Annet</option>
-  </select>
-  <p class="notice">Maksimal lengde: 5 timer.</p>
-  <button class="btn blue" onclick="uploadVideo()">Publiser video</button>
- </div>
-</div>
-
-<!-- STREAM -->
-<div class="modal" id="streamModal">
- <div class="dialog">
-  <button class="close" onclick="closeModal('streamModal')">✕</button>
-  <h2>Opprett livestream</h2>
-  <input id="streamTitle" placeholder="Navn på streamen">
-  <textarea id="streamDescription" placeholder="Beskrivelse"></textarea>
-  <label>Forsidebilde</label>
-  <input id="streamCover" type="file" accept="image/*">
-  <p class="notice">Maksimal sendetid: 24 timer. Ekte sending krever streamingserver.</p>
-  <button class="btn blue" onclick="prepareStream()">Klargjør stream</button>
-  <p id="streamMessage" class="notice"></p>
- </div>
-</div>
-
-<!-- INNLOGGING -->
-<div class="modal" id="loginModal">
- <div class="dialog">
-  <button class="close" onclick="closeModal('loginModal')">✕</button>
-  <h2>VideoScroll</h2>
-  <button class="choice" onclick="alert('Google-innlogging må kobles til Google.')">🌐 Fortsett med Google</button>
-  <button class="choice" onclick="alert('TikTok-innlogging må kobles til TikTok.')">♪ Fortsett med TikTok</button>
-  <p class="notice">Telefonnummer er ikke nødvendig i designet. Innlogging er foreløpig en demo.</p>
- </div>
+<div class="bottomnav">
+  <button onclick="showPage('home')">Hjem</button>
+  <button onclick="showPage('shorts')">Shorts</button>
+  <button onclick="openCreate()">+</button>
+  <button onclick="showPage('subscriptions')">Abonnementer</button>
+  <button onclick="showPage('profile')">Profil</button>
 </div>
 
 <script>
-const STORE="videoscroll_11";
-let data=JSON.parse(localStorage.getItem(STORE)||"null");
+const KEY="videoscroll_local_v2";
 
-if(!data){
- data={
-  channels:[],
-  active:null,
-  videos:[],
-  subscriptions:{},
-  liked:[],
-  saved:[],
-  comments:{}
- };
+let data;
+try{
+  data=JSON.parse(localStorage.getItem(KEY));
+}catch(e){data=null}
+
+if(!data || !Array.isArray(data.channels)){
+  data={user:"Bruker",channels:[],videos:[],subscriptions:[],comments:{}};
 }
-if(!data.channels)data.channels=[];
-if(!data.subscriptions)data.subscriptions={};
-if(!data.videos)data.videos=[];
-if(!data.liked)data.liked=[];
-if(!data.saved)data.saved=[];
-if(!data.comments)data.comments={};
+
+let activeChannel=null;
+let cameraStream=null;
+let liveData=null;
+let temporaryUrls=[];
 
 function save(){
- localStorage.setItem(STORE,JSON.stringify(data));
-}
-function id(){
- return "vs_"+Date.now()+"_"+Math.random().toString(36).slice(2,7);
-}
-function activeChannel(){
- return data.channels.find(c=>c.id===data.active);
-}
-function escapeHTML(s){
- return String(s||"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-function openModal(id){document.getElementById(id).style.display="flex";}
-function closeModal(id){document.getElementById(id).style.display="none";}
-
-function readImage(file){
- return new Promise(resolve=>{
-  if(!file){resolve("");return;}
-  const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result);
-  reader.onerror=()=>resolve("");
-  reader.readAsDataURL(file);
- });
+  localStorage.setItem(KEY,JSON.stringify(data));
 }
 
-function page(name){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(name).classList.add("active");
- if(name==="channel")renderChannels();
- if(name==="explore")renderAllChannels();
- if(name==="subscriptions")renderSubscriptions();
- if(name==="liked")renderLiked();
- if(name==="home")renderVideos();
-}
-
-function openNewChannel(){
- closeModal("createModal");
- openModal("newChannelModal");
-}
-
-async function createChannel(){
- const name=document.getElementById("newChannelName").value.trim();
- if(!name){alert("Skriv inn et kanalnavn.");return;}
- if(data.channels.some(c=>c.name.toLowerCase()===name.toLowerCase())){
-  alert("Du har allerede en kanal med dette navnet.");
-  return;
- }
- const avatar=await readImage(document.getElementById("newChannelAvatar").files[0]);
- const banner=await readImage(document.getElementById("newChannelBanner").files[0]);
- const now=Date.now();
- const channel={
-  id:id(),name,
-  description:document.getElementById("newChannelDescription").value,
-  avatar,banner,
-  realSubscribers:0,
-  demoSubscribers:0,
-  lastDemoAt:now,
-  createdAt:now
- };
- data.channels.push(channel);
- data.active=channel.id;
- save();
- document.getElementById("newChannelName").value="";
- document.getElementById("newChannelDescription").value="";
- document.getElementById("newChannelAvatar").value="";
- document.getElementById("newChannelBanner").value="";
- closeModal("newChannelModal");
- page("channel");
-}
-
-function switchChannel(channelId){
- data.active=channelId;
- save();
- renderChannels();
-}
-
-function renderChannels(){
- const list=document.getElementById("myChannelList");
- list.innerHTML=data.channels.map(c=>`
-  <div class="channel-card">
-   <img class="avatar" src="${c.avatar||""}">
-   <div style="flex:1;min-width:0">
-    <b>${escapeHTML(c.name)}</b>
-    <p class="muted">${realCount(c)} abonnenter</p>
-   </div>
-   <button class="btn ${data.active===c.id?"blue":""}" onclick="switchChannel('${c.id}')">
-    ${data.active===c.id?"Aktiv":"Bytt"}
-   </button>
-  </div>
- `).join("");
-
- const c=activeChannel();
- const area=document.getElementById("activeChannel");
- if(!c){
-  area.innerHTML=`<p>Du har ingen kanaler ennå.</p><button class="btn blue" onclick="openNewChannel()">＋ Lag en kanal</button>`;
-  return;
- }
-
- const mine=data.videos.filter(v=>v.channelId===c.id);
- const otherChannels=data.channels.filter(x=>x.id!==c.id);
-
- area.innerHTML=`
-  <div class="bottom-space"></div>
-  <img class="banner" src="${c.banner||""}">
-  <div class="profile-row">
-   <img class="avatar" src="${c.avatar||""}">
-   <div style="flex:1">
-    <h2>${escapeHTML(c.name)}</h2>
-    <p class="muted">${realCount(c)} ekte abonnenter · ${mine.length} videoer</p>
-   </div>
-  </div>
-  <p class="muted">${escapeHTML(c.description)}</p>
-  <div class="stats">
-   <div class="stat"><b>${realCount(c)}</b><small>Ekte abonnenter</small></div>
-   <div class="stat"><b>${c.demoSubscribers||0}</b><small>Demo-abonnenter</small></div>
-   <div class="stat"><b>${mine.length}</b><small>Videoer</small></div>
-  </div>
-  <button class="btn blue" onclick="editChannel()">Tilpass kanal</button>
-  <button class="btn" onclick="openUpload()">＋ Last opp video</button>
-  <h3>Abonner på dine andre kanaler</h3>
-  <div class="channel-list">
-   ${otherChannels.map(x=>`
-    <div class="channel-card">
-     <img class="avatar" src="${x.avatar||""}">
-     <div style="flex:1;min-width:0">
-      <b>${escapeHTML(x.name)}</b>
-      <p class="muted">${realCount(x)} abonnenter</p>
-     </div>
-     <button class="btn" onclick="subscribeChannel('${x.id}')">
-      ${isSubscribed(x.id)?"Abonnerer":"Abonner"}
-     </button>
-    </div>
-   `).join("")||'<p class="muted">Lag en kanal til for å abonnere på dine egne kanaler.</p>'}
-  </div>
-  <h3>Videoene til ${escapeHTML(c.name)}</h3>
-  <div class="videos">${mine.map(card).join("")}</div>
-  <hr style="border-color:#333;margin-top:30px">
-  <button class="choice" onclick="openNewChannel()">＋ Lag en kanal til</button>
- `;
-}
-
-function realCount(c){
- return (c.realSubscribers||0);
-}
-function isSubscribed(channelId){
- return !!(data.subscriptions[data.active]||[]).includes(channelId);
-}
-function subscribeChannel(channelId){
- if(!data.active){alert("Opprett en kanal først.");return;}
- if(data.active===channelId){alert("Du kan ikke abonnere på den aktive kanalen.");return;}
- const c=data.channels.find(x=>x.id===channelId);
- if(!c)return;
- if(!data.subscriptions[data.active])data.subscriptions[data.active]=[];
- const list=data.subscriptions[data.active];
- if(list.includes(channelId)){
-  data.subscriptions[data.active]=list.filter(x=>x!==channelId);
-  c.realSubscribers=Math.max(0,c.realSubscribers-1);
- }else{
-  list.push(channelId);
-  c.realSubscribers++;
- }
- save();
- renderChannels();
- renderAllChannels();
-}
-
-function editChannel(){
- const c=activeChannel();
- if(!c)return;
- document.getElementById("editName").value=c.name;
- document.getElementById("editDescription").value=c.description||"";
- openModal("editModal");
-}
-async function saveEdit(){
- const c=activeChannel();
- if(!c)return;
- const name=document.getElementById("editName").value.trim();
- if(!name){alert("Skriv et kanalnavn.");return;}
- if(data.channels.some(x=>x.id!==c.id&&x.name.toLowerCase()===name.toLowerCase())){
-  alert("Dette kanalnavnet brukes allerede.");
-  return;
- }
- c.name=name;
- c.description=document.getElementById("editDescription").value;
- const avatar=await readImage(document.getElementById("editAvatar").files[0]);
- const banner=await readImage(document.getElementById("editBanner").files[0]);
- if(avatar)c.avatar=avatar;
- if(banner)c.banner=banner;
- save();
- closeModal("editModal");
- renderChannels();
-}
-
-function renderAllChannels(){
- document.getElementById("allChannels").innerHTML=data.channels.map(c=>`
-  <div class="channel-card">
-   <img class="avatar" src="${c.avatar||""}">
-   <div style="flex:1">
-    <b>${escapeHTML(c.name)}</b>
-    <p class="muted">${realCount(c)} ekte abonnenter</p>
-   </div>
-   <button class="btn" onclick="subscribeChannel('${c.id}')">
-    ${data.active===c.id?"Din kanal":isSubscribed(c.id)?"Abonnerer":"Abonner"}
-   </button>
-  </div>
- `).join("");
-}
-
-function renderSubscriptions(){
- const list=data.subscriptions[data.active]||[];
- const channels=data.channels.filter(c=>list.includes(c.id));
- document.getElementById("subChannels").innerHTML=channels.map(c=>`
-  <div class="channel-card">
-   <img class="avatar" src="${c.avatar||""}">
-   <b>${escapeHTML(c.name)}</b>
-  </div>
- `).join("")||'<p class="muted">Du abonnerer ikke på noen kanaler fra denne kanalen ennå.</p>';
- const videos=data.videos.filter(v=>list.includes(v.channelId));
- document.getElementById("subVideos").innerHTML=videos.map(card).join("");
-}
-
-function card(v){
- return `<div class="video-card" onclick="watchVideo('${v.id}')">
-  <img class="thumb" src="${v.cover||""}">
-  <h3>${escapeHTML(v.title)}</h3>
-  <p>${escapeHTML(channelName(v.channelId))}</p>
-  <p>${v.views||0} visninger · 👍 ${v.likes||0}</p>
- </div>`;
-}
-function channelName(channelId){
- return data.channels.find(c=>c.id===channelId)?.name||"Ukjent kanal";
-}
-let category="Alle";
-function setCategory(value,button){
- category=value;
- document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- renderVideos();
-}
-function renderVideos(){
- const q=document.getElementById("search").value.toLowerCase();
- const list=data.videos.filter(v=>
-  (category==="Alle"||v.category===category)&&
-  v.title.toLowerCase().includes(q)
- );
- document.getElementById("videos").innerHTML=list.map(card).join("");
-}
-
-function openUpload(){
- closeModal("createModal");
- if(!activeChannel()){alert("Lag en kanal først.");openNewChannel();return;}
- openModal("uploadModal");
-}
-function openStream(){
- closeModal("createModal");
- if(!activeChannel()){alert("Lag en kanal først.");openNewChannel();return;}
- openModal("streamModal");
-}
-async function uploadVideo(){
- const c=activeChannel();
- const file=document.getElementById("videoFile").files[0];
- const title=document.getElementById("videoTitle").value.trim();
- if(!c){alert("Velg en kanal først.");return;}
- if(!file||!title){alert("Velg en video og skriv tittel.");return;}
- if(!file.type.startsWith("video/")){alert("Velg en videofil.");return;}
- const check=document.createElement("video");
- check.preload="metadata";
- check.onloadedmetadata=async()=>{
-  if(check.duration>18000){
-   alert("Videoen kan ikke være lengre enn 5 timer.");
-   return;
+function changeUser(){
+  const name=prompt("Skriv navnet ditt:",data.user||"Bruker");
+  if(name && name.trim()){
+    data.user=name.trim();
+    save();
+    render();
   }
-  const cover=await readImage(document.getElementById("videoCover").files[0]);
-  data.videos.unshift({
-   id:id(),title,
-   description:document.getElementById("videoDescription").value,
-   channelId:c.id,
-   url:URL.createObjectURL(file),
-   cover,
-   category:document.getElementById("videoCategory").value,
-   likes:0,views:0
-  });
-  closeModal("uploadModal");
+}
+
+function showPage(id,button){
+  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+  const page=document.getElementById(id);
+  if(page) page.classList.remove("hidden");
+  document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));
+  if(button) button.classList.add("active");
+  if(id==="upload" || id==="streamSetup") fillChannelSelects();
+  if(id==="profile") renderProfile();
+  if(id==="home" || id==="shorts" || id==="subscriptions") renderVideos();
+}
+
+function openCreate(){
+  showPage("create");
+}
+
+function createChannel(){
+  const name=prompt("Hva skal kanalen hete?");
+  if(!name || !name.trim()) return;
+  const channel={
+    id:crypto.randomUUID(),
+    owner:data.user,
+    name:name.trim(),
+    description:"",
+    avatar:"",
+    banner:"",
+    created:Date.now()
+  };
+  data.channels.push(channel);
+  activeChannel=channel.id;
   save();
-  page("home");
- };
- check.onerror=()=>alert("Kunne ikke lese videofilen.");
- check.src=URL.createObjectURL(file);
+  renderProfile();
+  alert("Kanalen er opprettet.");
 }
 
-let currentVideo=null;
-function watchVideo(videoId){
- const v=data.videos.find(x=>x.id===videoId);
- if(!v)return;
- currentVideo=v;
- v.views=(v.views||0)+1;
- save();
- page("watch");
- document.getElementById("watchTitle").textContent=v.title;
- document.getElementById("player").src=v.url;
- document.getElementById("watchChannel").textContent=channelName(v.channelId);
- const c=data.channels.find(x=>x.id===v.channelId);
- document.getElementById("watchAvatar").src=c?.avatar||"";
- document.getElementById("watchStats").textContent=realCount(c)+" abonnenter";
- document.getElementById("watchDescription").textContent=v.description||"";
- document.getElementById("likeCount").textContent=v.likes||0;
- document.getElementById("watchSubscribe").textContent=
-  data.active===v.channelId?"Din kanal":isSubscribed(v.channelId)?"Abonnerer":"Abonner";
- document.getElementById("commentList").innerHTML=
-  (data.comments[v.id]||[]).map(x=>`<div class="comment">${escapeHTML(x)}</div>`).join("");
-}
-function subscribeCurrent(){
- if(!currentVideo)return;
- subscribeChannel(currentVideo.channelId);
- document.getElementById("watchSubscribe").textContent=
-  isSubscribed(currentVideo.channelId)?"Abonnerer":"Abonner";
-}
-function likeCurrent(){
- if(!currentVideo)return;
- const i=data.liked.indexOf(currentVideo.id);
- if(i>=0){data.liked.splice(i,1);currentVideo.likes--;}
- else{data.liked.push(currentVideo.id);currentVideo.likes++;}
- document.getElementById("likeCount").textContent=currentVideo.likes;
- save();
-}
-function commentCurrent(){
- if(!currentVideo)return;
- const input=document.getElementById("commentInput");
- if(!input.value.trim())return;
- if(!data.comments[currentVideo.id])data.comments[currentVideo.id]=[];
- data.comments[currentVideo.id].push(input.value.trim());
- input.value="";
- save();
- watchVideo(currentVideo.id);
-}
-function saveCurrent(){
- if(currentVideo&&!data.saved.includes(currentVideo.id)){
-  data.saved.push(currentVideo.id);save();alert("Lagret!");
- }
-}
-function shareCurrent(){
- if(!currentVideo)return;
- if(navigator.share)navigator.share({title:currentVideo.title,url:location.href});
- else alert("Deling kan kobles til senere.");
-}
-function renderLiked(){
- document.getElementById("likedVideos").innerHTML=
- data.videos.filter(v=>data.liked.includes(v.id)).map(card).join("");
-}
-function prepareStream(){
- const title=document.getElementById("streamTitle").value.trim();
- if(!title){alert("Skriv et streamnavn.");return;}
- document.getElementById("streamMessage").textContent=
- "Streamen er klargjort. Ekte direktesending krever en streamingserver.";
+function getMyChannels(){
+  return data.channels.filter(c=>c.owner===data.user);
 }
 
-function updateDemoSubscribers(){
- const now=Date.now();
- let changed=false;
- data.channels.forEach(c=>{
-  if(!c.lastDemoAt)c.lastDemoAt=now;
-  const periods=Math.floor((now-c.lastDemoAt)/7200000);
-  if(periods>0){
-   c.demoSubscribers=(c.demoSubscribers||0)+periods;
-   c.lastDemoAt+=periods*7200000;
-   changed=true;
+function getChannel(id){
+  return data.channels.find(c=>c.id===id);
+}
+
+function getSubscriberCount(channelId){
+  return data.subscriptions.filter(s=>s.channelId===channelId).length;
+}
+
+function isSubscribed(channelId){
+  return data.subscriptions.some(s=>
+    s.fromChannelId===activeChannel && s.channelId===channelId
+  );
+}
+
+function subscribe(channelId){
+  const target=getChannel(channelId);
+  const from=getChannel(activeChannel);
+  if(!from){
+    alert("Lag eller velg en kanal først.");
+    return;
   }
- });
- if(changed){save();if(document.getElementById("channel").classList.contains("active"))renderChannels();}
+  if(!target || target.owner===data.user && target.id===from.id){
+    alert("Du kan ikke abonnere på din egen kanal.");
+    return;
+  }
+  if(isSubscribed(channelId)){
+    data.subscriptions=data.subscriptions.filter(s=>
+      !(s.fromChannelId===activeChannel && s.channelId===channelId)
+    );
+  }else{
+    data.subscriptions.push({
+      fromChannelId:activeChannel,
+      channelId:channelId,
+      created:Date.now()
+    });
+  }
+  save();
+  render();
+  if(!document.getElementById("channelPage").classList.contains("hidden")){
+    openChannel(channelId);
+  }
 }
-setInterval(updateDemoSubscribers,60000);
-updateDemoSubscribers();
 
-if(!data.channels.length){
- const c={id:id(),name:"Min første kanal",description:"Velkommen til kanalen min!",avatar:"",banner:"",realSubscribers:0,demoSubscribers:0,lastDemoAt:Date.now()};
- data.channels.push(c);
- data.active=c.id;
+function renderProfile(){
+  document.getElementById("profileName").textContent="Bruker: "+data.user;
+  const container=document.getElementById("myChannels");
+  const channels=getMyChannels();
+  container.innerHTML="";
+  channels.forEach(c=>{
+    const div=document.createElement("div");
+    div.className="panel";
+    div.innerHTML=`
+      <div class="spread">
+        <div>
+          <h3>${escapeHTML(c.name)}</h3>
+          <p class="muted">${getSubscriberCount(c.id)} abonnenter</p>
+        </div>
+        <button class="smallbtn">Åpne kanal</button>
+      </div>
+      <button class="secondary smallbtn">Velg som aktiv kanal</button>
+      <button class="secondary smallbtn">Rediger kanal</button>
+    `;
+    const buttons=div.querySelectorAll("button");
+    buttons[0].onclick=()=>openChannel(c.id);
+    buttons[1].onclick=()=>{
+      activeChannel=c.id;
+      save();
+      render();
+      alert("Aktiv kanal er endret.");
+    };
+    buttons[2].onclick=()=>editChannel(c.id);
+    container.appendChild(div);
+  });
+  const add=document.createElement("button");
+  add.textContent="Lag en kanal til";
+  add.onclick=createChannel;
+  container.appendChild(add);
 }
-if(!activeChannel())data.active=data.channels[0].id;
-save();
-renderVideos();
+
+function editChannel(id){
+  const c=getChannel(id);
+  if(!c) return;
+  const name=prompt("Kanalnavn:",c.name);
+  if(name && name.trim()) c.name=name.trim();
+  const desc=prompt("Kanalbeskrivelse:",c.description||"");
+  if(desc!==null) c.description=desc;
+  const avatar=prompt("Lenke til profilbilde (valgfritt):",c.avatar||"");
+  if(avatar!==null) c.avatar=avatar;
+  const banner=prompt("Lenke til kanalbanner (valgfritt):",c.banner||"");
+  if(banner!==null) c.banner=banner;
+  save();
+  render();
+}
+
+function openChannel(id){
+  const c=getChannel(id);
+  if(!c) return;
+  showPage("channelPage");
+  const mine=c.owner===data.user;
+  const subscribed=isSubscribed(id);
+  document.getElementById("channelDetails").innerHTML=`
+    <img class="profilebanner" src="${safeImage(c.banner)}" onerror="this.style.display='none'">
+    <div class="channelhead">
+      <img class="avatar" src="${safeImage(c.avatar)}" onerror="this.style.display='none'">
+      <div>
+        <h2>${escapeHTML(c.name)}</h2>
+        <p class="muted">${getSubscriberCount(id)} abonnenter · ${escapeHTML(c.owner)}</p>
+        <p>${escapeHTML(c.description||"")}</p>
+      </div>
+    </div>
+    ${mine?"":`<button onclick="subscribe('${c.id}')">${subscribed?"Avslutt abonnement":"Abonner"}</button>`}
+    ${mine?`<button class="secondary" onclick="editChannel('${c.id}')">Rediger kanal</button>`:""}
+  `;
+  const videos=data.videos.filter(v=>v.channelId===id);
+  document.getElementById("channelVideos").innerHTML="";
+  videos.forEach(v=>document.getElementById("channelVideos").appendChild(videoCard(v)));
+}
+
+function fillChannelSelects(){
+  const channels=getMyChannels();
+  ["uploadChannel","streamChannel"].forEach(id=>{
+    const el=document.getElementById(id);
+    el.innerHTML="";
+    channels.forEach(c=>{
+      const opt=document.createElement("option");
+      opt.value=c.id;
+      opt.textContent=c.name;
+      el.appendChild(opt);
+    });
+  });
+  if(!channels.length){
+    alert("Du må lage en kanal før du kan publisere.");
+    showPage("profile");
+  }
+}
+
+function uploadVideo(){
+  const channelId=document.getElementById("uploadChannel").value;
+  const title=document.getElementById("videoTitle").value.trim();
+  const description=document.getElementById("videoDescription").value.trim();
+  const file=document.getElementById("videoFile").files[0];
+  const cover=document.getElementById("videoCover").files[0];
+
+  if(!channelId || !title || !file){
+    alert("Velg kanal, skriv tittel og velg en videofil.");
+    return;
+  }
+
+  const video={
+    id:crypto.randomUUID(),
+    channelId,
+    title,
+    description,
+    fileUrl:URL.createObjectURL(file),
+    coverUrl:cover?URL.createObjectURL(cover):"",
+    fileName:file.name,
+    likes:[],
+    created:Date.now(),
+    short:file.duration<60
+  };
+
+  temporaryUrls.push(video.fileUrl);
+  if(video.coverUrl) temporaryUrls.push(video.coverUrl);
+  data.videos.unshift(video);
+  save();
+  document.getElementById("videoTitle").value="";
+  document.getElementById("videoDescription").value="";
+  document.getElementById("videoFile").value="";
+  document.getElementById("videoCover").value="";
+  alert("Videoen er lagt til i denne nettleseren.");
+  showPage("home");
+}
+
+function videoCard(v){
+  const c=getChannel(v.channelId);
+  const div=document.createElement("div");
+  div.className="card";
+  const image=v.coverUrl||"";
+  div.innerHTML=`
+    <img class="thumb" src="${safeImage(image)}" onerror="this.style.display='none'">
+    <div class="cardbody">
+      <h3>${escapeHTML(v.title)}</h3>
+      <p class="muted">${escapeHTML(c?c.name:"Ukjent kanal")}</p>
+      <p class="muted">${v.likes.length} liker</p>
+      <button class="smallbtn">Se video</button>
+    </div>
+  `;
+  div.querySelector("button").onclick=()=>watchVideo(v.id);
+  return div;
+}
+
+function renderVideos(){
+  const home=document.getElementById("homeVideos");
+  const shorts=document.getElementById("shortVideos");
+  const subs=document.getElementById("subscriptionVideos");
+  home.innerHTML="";
+  shorts.innerHTML="";
+  subs.innerHTML="";
+
+  data.videos.forEach(v=>{
+    home.appendChild(videoCard(v));
+    if(v.short) shorts.appendChild(videoCard(v));
+    const followed=data.subscriptions.some(s=>s.channelId===v.channelId);
+    if(followed) subs.appendChild(videoCard(v));
+  });
+
+  if(!home.children.length) home.innerHTML='<div class="empty">Ingen videoer ennå. Opprett en kanal og last opp din første video.</div>';
+  if(!shorts.children.length) shorts.innerHTML='<div class="empty">Ingen Shorts ennå.</div>';
+  if(!subs.children.length) subs.innerHTML='<div class="empty">Du abonnerer ikke på noen kanaler med videoer ennå.</div>';
+}
+
+function watchVideo(id){
+  const v=data.videos.find(x=>x.id===id);
+  if(!v) return;
+  const c=getChannel(v.channelId);
+  showPage("watch");
+  const liked=v.likes.includes(activeChannel);
+  const subscribed=isSubscribed(v.channelId);
+  const comments=data.comments[id]||[];
+
+  document.getElementById("watchContent").innerHTML=`
+    <div class="videoarea">
+      <video controls playsinline src="${safeImage(v.fileUrl)}"></video>
+    </div>
+    <h2>${escapeHTML(v.title)}</h2>
+    <p>${escapeHTML(v.description||"")}</p>
+    <div class="panel">
+      <div class="spread">
+        <div>
+          <h3>${escapeHTML(c?c.name:"Ukjent kanal")}</h3>
+          <p class="muted">${c?getSubscriberCount(c.id):0} abonnenter</p>
+        </div>
+        ${c && c.owner!==data.user?`<button id="watchSub">${subscribed?"Avslutt abonnement":"Abonner"}</button>`:""}
+      </div>
+      <button id="likeButton" class="secondary">${liked?"Likt":"Lik"} (${v.likes.length})</button>
+    </div>
+    <div class="panel">
+      <h3>Kommentarer</h3>
+      <div id="commentsList"></div>
+      <input id="commentInput" placeholder="Skriv en kommentar">
+      <button id="commentButton">Kommenter</button>
+    </div>
+  `;
+
+  const likeButton=document.getElementById("likeButton");
+  likeButton.onclick=()=>{
+    if(!activeChannel){alert("Velg en kanal først.");return;}
+    if(v.likes.includes(activeChannel)){
+      v.likes=v.likes.filter(x=>x!==activeChannel);
+    }else{
+      v.likes.push(activeChannel);
+    }
+    save();
+    watchVideo(id);
+  };
+
+  const subButton=document.getElementById("watchSub");
+  if(subButton) subButton.onclick=()=>subscribe(v.channelId);
+
+  document.getElementById("commentButton").onclick=()=>{
+    const input=document.getElementById("commentInput");
+    if(!input.value.trim()) return;
+    if(!data.comments[id]) data.comments[id]=[];
+    data.comments[id].push({
+      user:data.user,
+      text:input.value.trim(),
+      created:Date.now()
+    });
+    save();
+    watchVideo(id);
+  };
+
+  const list=document.getElementById("commentsList");
+  comments.forEach(comment=>{
+    const p=document.createElement("p");
+    p.innerHTML=`<b>${escapeHTML(comment.user)}</b><br>${escapeHTML(comment.text)}`;
+    list.appendChild(p);
+  });
+  if(!comments.length) list.innerHTML='<p class="muted">Ingen kommentarer ennå.</p>';
+}
+
+function prepareStream(){
+  const channelId=document.getElementById("streamChannel").value;
+  const title=document.getElementById("streamTitle").value.trim();
+  const description=document.getElementById("streamDescription").value.trim();
+  const cover=document.getElementById("streamCover").files[0];
+
+  if(!channelId || !title){
+    alert("Velg kanal og skriv en streamtittel.");
+    return;
+  }
+
+  liveData={
+    channelId,
+    title,
+    description,
+    coverUrl:cover?URL.createObjectURL(cover):""
+  };
+
+  if(liveData.coverUrl) temporaryUrls.push(liveData.coverUrl);
+
+  document.getElementById("liveTitle").textContent=title;
+  document.getElementById("liveDescription").textContent=description;
+  const img=document.getElementById("liveCover");
+  if(liveData.coverUrl){
+    img.src=liveData.coverUrl;
+    img.classList.remove("hidden");
+  }else{
+    img.classList.add("hidden");
+  }
+  document.getElementById("liveChat").innerHTML="";
+  showPage("live");
+}
+
+async function startCamera(){
+  try{
+    cameraStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+    document.getElementById("cameraPreview").srcObject=cameraStream;
+  }catch(error){
+    alert("Kamera kunne ikke startes. Kontroller nettleserens kameratilgang.");
+  }
+}
+
+function stopCamera(){
+  if(cameraStream){
+    cameraStream.getTracks().forEach(track=>track.stop());
+    cameraStream=null;
+  }
+  document.getElementById("cameraPreview").srcObject=null;
+}
+
+function sendLiveMessage(){
+  const input=document.getElementById("chatInput");
+  const message=input.value.trim();
+  if(!message) return;
+  const div=document.createElement("div");
+  div.className="chatmsg";
+  div.textContent=data.user+": "+message;
+  document.getElementById("liveChat").appendChild(div);
+  input.value="";
+  document.getElementById("liveChat").scrollTop=
+    document.getElementById("liveChat").scrollHeight;
+}
+
+function stopStream(){
+  stopCamera();
+  liveData=null;
+  showPage("home");
+}
+
+function safeImage(url){
+  if(!url) return "";
+  return String(url).replace(/"/g,"%22");
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,ch=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[ch]));
+}
+
+function render(){
+  document.getElementById("currentUser").textContent=data.user;
+  if(!activeChannel || !getChannel(activeChannel)){
+    const first=getMyChannels()[0];
+    activeChannel=first?first.id:null;
+  }
+  renderVideos();
+  renderProfile();
+  fillChannelSelects();
+}
+
+document.getElementById("chatInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter") sendLiveMessage();
+});
+
+render();
 </script>
 </body>
 </html>
